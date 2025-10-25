@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --window-bg: #e0f7fa;
+  --border-color: #81d4fa;
+  --scroll-bg: #b3e5fc;
+  --scroll-thumb: #29b6f6;
+}
+
+body {
+  margin: 0;
+  font-family: 'Press Start 2P', cursive;
+  background: linear-gradient(to bottom, #b3e5fc, #e1f5fe);
+  color: #0277bd;
+  overflow: auto;
+  user-select: none;
+}
+
+.fondo {
+  background: #1e4e96; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.ventana {
+  background: var(--window-bg);
+  border: 4px solid var(--border-color);
+  box-shadow: 8px 8px 0 rgba(129, 212, 250, 0.4);
+  padding: 30px;
+  width: 600px;
+  border-radius: 20px;
+  position: relative;
+  margin: 50px auto;
+  text-align: center;
+  z-index: 100;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.lista,
+.carta {
+  text-align: left;
+  padding-left: 40px;
+  line-height: 1.8;
+  font-size: 10px;
+}
+
+.lista li::marker {
+  content: "𖹭 ";
+}
+
+.ventana h1,
+.boton-volver {
+  text-align: center;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.barra {
+  width: 80%;
+  height: 20px;
+  border: 3px solid #81d4fa;
+  border-radius: 10px;
+  margin: 15px auto;
+  background-color: #ffffff;
+}
+
+.relleno {
+  height: 100%;
+  width: 8%;
+  background-color: #29b6f6;
+  border-radius: 8px;
+  transition: width 2s ease-in-out;
+}
+
+
+.menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.menu a {
+  text-decoration: none;
+  font-size: 10px;
+  background: #e0f7fa;
+  border: 2px solid #81d4fa;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: #0288d1;
+  transition: 0.3s;
+}
+
+.menu a:hover {
+  background: #b3e5fc;
+  color: #01579b;
+  transform: scale(1.1);
+}
+
+.btn-para-ti {
+  background-color: #b3e5fc;
+  border: 3px solid #29b6f6;
+  border-radius: 15px;
+  padding: 12px 24px;
+  font-family: inherit;
+  color: #01579b;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #29b6f6;
+  transition: 0.2s;
+}
+
+.btn-para-ti:hover {
+  background-color: #81d4fa;
+  color: #0277bd;
+  transform: scale(1.1);
+}
+
+#mensajes {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 200;
+}
+
+.mensaje {
+  position: absolute;
+  background: #e0f7fa;
+  border: 3px solid #81d4fa;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  color: #0277bd;
+  text-align: center;
+  box-shadow: 4px 4px 0 rgba(129, 212, 250, 0.4);
+  opacity: 0;
+  animation: aparecer 0.5s forwards, flotar 3s ease-in-out forwards;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes flotar {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+.ventana::-webkit-scrollbar {
+  width: 12px;
+}
+
+.ventana::-webkit-scrollbar-track {
+  background: var(--scroll-bg);
+  border-radius: 10px;
+}
+
+.ventana::-webkit-scrollbar-thumb {
+  background-color: var(--scroll-thumb);
+  border-radius: 10px;
+  border: 3px solid var(--scroll-bg);
+}
+
+.boton-volver {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #b3e5fc, #81d4fa);
+  border: 3px solid #29b6f6;
+  border-radius: 20px;
+  color: #01579b;
+  text-decoration: none;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 10px;
+  letter-spacing: 1px;
+  box-shadow: 0 0 10px rgba(129, 212, 250, 0.7),
+              4px 4px 0 #29b6f6;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.boton-volver::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: skewX(-25deg);
+  animation: brillo 3s infinite;
+}
+
+@keyframes brillo {
+  0% {
+    left: -75%;
+  }
+  50% {
+    left: 125%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+.boton-volver:hover {
+  background: linear-gradient(135deg, #81d4fa, #4fc3f7);
+  color: #01579b;
+  transform: scale(1.1) rotate(-1deg);
+  box-shadow: 0 0 15px rgba(41, 182, 246, 0.8),
+              6px 6px 0 #29b6f6;
+}
+
+.boton-volver:active {
+  transform: scale(0.97);
+  box-shadow: 2px 2px 0 #29b6f6;
+}
